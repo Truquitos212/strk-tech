@@ -2,7 +2,7 @@ export const WHATSAPP = 'https://wa.me/56961908372?text=Hola%20STRK%20Tech,%20qu
 export const CORREO = 'strktech212@gmail.com'
 
 // Cuando crees las redes, pega aquí los links y aparecen solos en la página.
-export const INSTAGRAM = ''
+export const INSTAGRAM = 'https://www.instagram.com/strktech.cl/'
 export const FACEBOOK = ''
 
 export const servicios = [
