@@ -30,6 +30,7 @@ function PiePagina() {
             ))}
           </ul>
           <a href={'mailto:' + CORREO}>{CORREO}</a>
+          <a href="/privacidad/">Política de privacidad</a>
         </div>
       </div>
     </footer>

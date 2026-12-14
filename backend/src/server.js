@@ -18,7 +18,13 @@ app.set('trust proxy', 1)
 app.use(cors({ origin: FRONTEND_URL }))
 app.use(express.json())
 
-app.get('/api/salud', (req, res) => res.json({ ok: true }))
+// Salud: además de responder, hace una consulta mínima a Supabase.
+// Si UptimeRobot llama esta ruta cada 5 minutos, ni Render ni Supabase se duermen.
+app.get('/api/salud', async (req, res) => {
+  const { error } = await supabase.from('pedidos').select('id', { head: true, count: 'exact' }).limit(1)
+  if (error) return res.status(503).json({ ok: false, db: false })
+  res.json({ ok: true, db: true })
+})
 
 app.post('/api/pedidos', limitePedidos, subir.array('fotos', 3), async (req, res) => {
   const d = req.body
